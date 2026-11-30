@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <title>Documents — FinSight</title>
+    <link rel="stylesheet" href="/static/css/styles.css?v=7">
+    <script type="module" src="/static/js/documents.js?v=6"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to documents</a>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Workspace">
+        <a class="brand" href="/">FinSight</a>
+        <nav class="navigation" aria-label="Main navigation">
+          <a href="/" aria-current="page">Documents</a>
+          <a href="/static/text-analysis.html">Text analysis</a>
+        </nav>
+        <div class="sidebar-bottom">
+          <p>Local workspace</p>
+          <label class="theme-field" for="theme-select">
+            <span>Appearance</span>
+            <select id="theme-select">
+              <option value="light">Light</option>
+              <option value="dark">Dark</option>
+              <option value="system">System</option>
+            </select>
+          </label>
+        </div>
+      </aside>
+
+      <main id="main-content" class="main-content">
+        <header class="page-header">
+          <div class="page-title">
+            <h1>Documents</h1>
+            <span id="document-count" class="document-count" aria-label="Document count">—</span>
+          </div>
+          <div class="page-actions">
+            <button id="refresh-button" class="button" type="button">Refresh</button>
+            <button id="open-upload-button" class="button button-primary" type="button">+ Upload document</button>
+          </div>
+        </header>
+
+        <div class="list-description">
+          <p>Newest first</p>
+          <p>English documents · TXT, PDF, DOCX</p>
+        </div>
+
+        <div id="error-message" class="error-message" role="alert" hidden></div>
+        <p id="delete-notice" class="delete-notice" role="status"></p>
+        <p id="loading-message" class="state-message" role="status">Loading documents…</p>
+        <section id="documents-grid" class="documents-grid" aria-label="Saved documents" aria-busy="true"></section>
+        <section id="empty-message" class="empty-state" hidden>
+          <h2>No documents yet</h2>
+          <p>Upload an English document to get started.</p>
+          <button id="empty-upload-button" class="button" type="button">Upload document</button>
+        </section>
+        <p id="list-status" class="list-status" role="status"></p>
+      </main>
+    </div>
+
+    <dialog id="upload-dialog" class="upload-dialog" aria-labelledby="upload-title">
+      <form id="upload-form" novalidate>
+        <header class="dialog-heading">
+          <h2 id="upload-title">Upload document</h2>
+          <button id="close-upload-button" class="icon-button" type="button" aria-label="Close upload window">×</button>
+        </header>
+        <p id="upload-description" class="upload-description">English documents. TXT in UTF-8, PDF with a text layer, or DOCX. Up to 20 MiB.</p>
+        <div id="upload-drop-zone" class="upload-drop-zone">
+          <label class="file-picker" for="upload-file">
+            <strong>Choose a file</strong>
+            <span>or drag and drop it here</span>
+          </label>
+          <input id="upload-file" class="upload-file-input" name="file" type="file" accept=".txt,.pdf,.docx" aria-describedby="upload-description" autofocus>
+        </div>
+        <div id="upload-selection" class="upload-selection" role="status" aria-atomic="true">
+          <span class="file-icon" aria-hidden="true"></span>
+          <div>
+            <span id="selected-file-status">No file selected.</span>
+            <strong id="selected-file" class="selected-file" hidden></strong>
+          </div>
+        </div>
+        <div id="upload-error" class="error-message" role="alert" hidden></div>
+        <p id="upload-progress" class="upload-progress" hidden>This may take a while. Please keep this window open.</p>
+        <div class="dialog-actions">
+          <button id="cancel-upload-button" class="button" type="button">Cancel</button>
+          <button id="check-upload-button" class="button" type="button" hidden>Close and refresh list</button>
+          <button id="submit-upload-button" class="button button-primary" type="submit" disabled>Upload and analyse</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="delete-dialog" class="upload-dialog" aria-labelledby="delete-title" aria-describedby="delete-description">
+      <form id="delete-form">
+        <header class="dialog-heading">
+          <h2 id="delete-title">Delete document?</h2>
+        </header>
+        <p id="delete-description" class="delete-description">
+          This will permanently delete <strong id="delete-filename"></strong> and its analysis from FinSight.
+        </p>
+        <p id="delete-error" class="error-message" role="alert" hidden></p>
+        <p id="delete-progress" class="upload-progress" role="status" hidden>Deleting document…</p>
+        <div class="dialog-actions">
+          <button id="cancel-delete-button" class="button" type="button" autofocus>Cancel</button>
+          <button id="confirm-delete-button" class="button button-danger" type="submit">Delete document</button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- JavaScript copies this card for each document returned by GET /documents. -->
+    <template id="document-card-template">
+      <article class="document-card">
+        <a class="document-card-link" href="/static/document.html">
+          <div class="card-heading">
+            <span class="file-icon" aria-hidden="true"></span>
+            <div class="card-title">
+              <span class="file-format"></span>
+              <h2 class="file-name"></h2>
+            </div>
+          </div>
+          <p class="file-metadata"><time class="document-date"></time><span aria-hidden="true"> · </span><span class="word-count"></span></p>
+          <dl class="document-facts">
+            <div><dt>Category</dt><dd class="document-category"></dd></div>
+            <div><dt>Sentiment</dt><dd class="document-sentiment"></dd></div>
+          </dl>
+          <p class="classification-confidence"></p>
+          <span class="open-document">Open document <span aria-hidden="true">→</span></span>
+        </a>
+        <button class="button delete-document" type="button">Delete</button>
+      </article>
+    </template>
+  </body>
+</html>
