@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <title>Text analysis — FinSight</title>
+    <link rel="stylesheet" href="/static/css/styles.css?v=7">
+    <link rel="stylesheet" href="/static/css/document.css?v=2">
+    <link rel="stylesheet" href="/static/css/text-analysis.css?v=1">
+    <script type="module" src="/static/js/text-analysis.js?v=1"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to text analysis</a>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Workspace">
+        <a class="brand" href="/">FinSight</a>
+        <nav class="navigation" aria-label="Main navigation">
+          <a href="/">Documents</a>
+          <a href="/static/text-analysis.html" aria-current="page">Text analysis</a>
+        </nav>
+        <div class="sidebar-bottom">
+          <p>Local workspace</p>
+          <label class="theme-field" for="theme-select">
+            <span>Appearance</span>
+            <select id="theme-select">
+              <option value="light">Light</option>
+              <option value="dark">Dark</option>
+              <option value="system">System</option>
+            </select>
+          </label>
+        </div>
+      </aside>
+
+      <main id="main-content" class="main-content">
+        <header class="text-analysis-header">
+          <h1>Text analysis</h1>
+          <p>Classify English text and check its financial sentiment.</p>
+        </header>
+        <div class="text-analysis-layout">
+          <form id="text-analysis-form" novalidate>
+            <label for="analysis-input">Text to analyse</label>
+            <textarea id="analysis-input" rows="12" aria-describedby="analysis-character-count analysis-input-error" placeholder="Paste or type English text…"></textarea>
+            <div class="text-analysis-actions">
+              <button id="analyse-button" class="button button-primary" type="submit" disabled>Analyse text</button>
+              <span id="analysis-character-count">0 / 20,000 characters</span>
+            </div>
+            <p id="analysis-input-error" class="error-message" role="alert" hidden></p>
+          </form>
+
+          <section class="text-analysis-results" aria-labelledby="results-heading">
+            <h2 id="results-heading">Results</h2>
+            <p id="analysis-status" class="analysis-caption" role="status">Results will appear here.</p>
+            <div id="analysis-panels" hidden>
+              <section class="analysis-section">
+                <h3>Classification</h3>
+                <p id="classification-status" class="analysis-caption" role="status"></p>
+                <div id="classification-output" hidden>
+                  <div class="analysis-result">
+                    <strong id="document-category"></strong>
+                    <span id="document-confidence"></span>
+                  </div>
+                  <p class="analysis-caption">Model probability</p>
+                  <details class="prediction-list">
+                    <summary>Top predictions</summary>
+                    <dl id="top-predictions" class="analysis-facts"></dl>
+                  </details>
+                </div>
+              </section>
+              <section class="analysis-section">
+                <h3>Financial sentiment</h3>
+                <p id="sentiment-status" class="analysis-caption" role="status"></p>
+                <div id="sentiment-output" hidden>
+                  <div class="analysis-result">
+                    <strong id="document-sentiment"></strong>
+                    <span id="sentiment-confidence"></span>
+                  </div>
+                  <p id="sentiment-score" class="analysis-caption"></p>
+                </div>
+              </section>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

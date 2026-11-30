@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <title>Document — FinSight</title>
+    <link rel="stylesheet" href="/static/css/styles.css?v=5">
+    <link rel="stylesheet" href="/static/css/document.css?v=2">
+    <script type="module" src="/static/js/document.js?v=2"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to document</a>
+    <div class="app-shell reader-shell">
+      <aside class="sidebar reader-sidebar" aria-label="Workspace">
+        <a class="brand" href="/">FinSight</a>
+        <nav class="reader-navigation" aria-label="Main navigation">
+          <a class="back-to-catalog" href="/"><span aria-hidden="true">←</span> All documents</a>
+          <a class="back-to-catalog" href="/static/text-analysis.html">Text analysis</a>
+        </nav>
+        <nav class="document-navigation" aria-label="Switch document">
+          <ul id="workspace-files"></ul>
+          <p id="workspace-files-status" role="status">Loading files…</p>
+        </nav>
+        <div class="sidebar-bottom">
+          <label class="theme-field" for="theme-select">
+            <span>Appearance</span>
+            <select id="theme-select">
+              <option value="light">Light</option>
+              <option value="dark">Dark</option>
+              <option value="system">System</option>
+            </select>
+          </label>
+        </div>
+      </aside>
+
+      <main id="main-content" class="document-workspace">
+        <header class="workspace-header">
+          <div>
+            <h1 id="document-name">Document</h1>
+            <p id="document-metadata" class="workspace-metadata" hidden></p>
+          </div>
+          <a class="workspace-jump" href="#document-analysis" hidden>Go to analysis <span aria-hidden="true">↓</span></a>
+        </header>
+        <p id="document-loading" class="state-message workspace-state" role="status">Loading document…</p>
+        <p id="document-error" class="error-message workspace-state" role="alert" hidden></p>
+        <div id="document-panes" class="document-panes" hidden>
+          <section id="document-reader" class="document-reader" aria-labelledby="text-heading">
+            <h2 id="text-heading">Extracted text</h2>
+            <article class="document-paper">
+              <p id="document-text"></p>
+            </article>
+          </section>
+          <aside id="document-analysis" class="document-analysis" aria-labelledby="analysis-heading">
+            <header class="analysis-header">
+              <h2 id="analysis-heading">Analysis</h2>
+              <a class="workspace-jump" href="#document-reader">Back to text <span aria-hidden="true">↑</span></a>
+            </header>
+            <section class="analysis-section">
+              <h3>Classification</h3>
+              <div class="analysis-result">
+                <strong id="document-category"></strong>
+                <span id="document-confidence"></span>
+              </div>
+              <p class="analysis-caption">Model probability</p>
+              <details class="prediction-list">
+                <summary>Top predictions</summary>
+                <dl id="top-predictions" class="analysis-facts"></dl>
+              </details>
+            </section>
+            <section class="analysis-section">
+              <h3>Financial sentiment</h3>
+              <div class="analysis-result">
+                <strong id="document-sentiment"></strong>
+                <span id="sentiment-confidence"></span>
+              </div>
+              <p id="sentiment-score" class="analysis-caption"></p>
+            </section>
+            <section class="analysis-section">
+              <h3>Text statistics</h3>
+              <dl class="analysis-facts">
+                <div><dt>Words</dt><dd id="stat-words"></dd></div>
+                <div><dt>Characters</dt><dd id="stat-characters"></dd></div>
+                <div><dt>Sentences</dt><dd id="stat-sentences"></dd></div>
+              </dl>
+            </section>
+            <section class="analysis-section">
+              <h3>Entities</h3>
+              <p id="entities-status" class="analysis-caption" hidden></p>
+              <div id="document-entities"></div>
+            </section>
+          </aside>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

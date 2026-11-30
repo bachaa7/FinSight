@@ -3,6 +3,8 @@ from typing import Annotated
 from uuid import UUID, uuid4
 
 from fastapi import Depends, FastAPI, HTTPException, Response, UploadFile
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from sqlalchemy import select
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
@@ -26,7 +28,21 @@ from .schemas import (
 
 app = FastAPI(title="Finsight API")
 
+FRONTEND_DIR = Path(__file__).resolve().parents[3] / "frontend"
+# Раздаём только frontend/, а не корень проекта с .env, моделями и файлами БД.
+app.mount("/static", StaticFiles(directory=FRONTEND_DIR), name="frontend")
+
 MAX_FILE_SIZE_BYTES = 20 * 1024 * 1024
+
+
+@app.get("/", response_class=FileResponse, include_in_schema=False)
+def documents_page() -> FileResponse:
+    """Открыть каталог документов; сами данные браузер получает через API."""
+    return FileResponse(
+        FRONTEND_DIR / "index.html",
+        media_type="text/html",
+        headers={"Cache-Control": "no-cache"},
+    )
 
 
 @app.get("/health")
