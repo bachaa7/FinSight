@@ -88,21 +88,25 @@ h1 { font-size: 24px; font-weight: 600; letter-spacing: -0.5px; }
 .button-primary:hover:not(:disabled) { background: var(--action); opacity: 0.85; }
 .list-description { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 20px; margin-bottom: 13px; color: var(--muted); font-size: 12px; }
 .documents-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 14px; }
-.document-card { position: relative; min-width: 0; }
+.document-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--page);
+}
 .document-card-link {
   --file-icon-paper: var(--page);
   display: block;
-  height: 100%;
-  padding: 17px 18px 18px;
-  border: 1px solid var(--line);
-  border-radius: 6px;
+  padding: 17px 18px 10px;
+  border-radius: 5px 5px 0 0;
   background: var(--file-icon-paper);
   text-decoration: none;
 }
 .document-card-link:hover,
 .document-card-link:focus-visible {
   --file-icon-paper: var(--sidebar);
-  border-color: var(--focus);
 }
 .document-card-link:active { --file-icon-paper: var(--subtle); }
 .card-heading { display: flex; gap: 10px; align-items: center; }
@@ -121,7 +125,12 @@ h1 { font-size: 24px; font-weight: 600; letter-spacing: -0.5px; }
 .open-document { display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; padding: 4px 0; color: var(--focus); font-size: 12px; font-weight: 500; text-decoration: none; }
 .document-card-link:hover .open-document,
 .document-card-link:focus-visible .open-document { text-decoration: underline; text-underline-offset: 3px; }
-.delete-document { position: absolute; right: 12px; bottom: 9px; color: var(--muted); }
+.card-actions { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-top: auto; padding: 0 18px 12px; }
+.card-summary-status, .card-summary { margin: 0 18px 12px; overflow-wrap: anywhere; }
+.card-summary-status { color: var(--muted); font-size: 12px; }
+.card-summary-status:empty { display: none; }
+.card-summary { padding-top: 10px; border-top: 1px solid var(--line); font-size: 13px; white-space: pre-wrap; }
+.delete-document { color: var(--muted); }
 .delete-document:hover:not(:disabled) { color: var(--negative); background: var(--error-background); }
 .button-danger { color: var(--negative); border-color: var(--negative); background: var(--error-background); }
 .button-danger:hover:not(:disabled) { background: var(--subtle); }

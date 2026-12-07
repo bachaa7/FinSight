@@ -1,8 +1,9 @@
 // All URLs are relative: the page and the API are served by the same FastAPI app.
-async function requestJson(path, errorMessage, { json, timeoutMs = 15000 } = {}) {
+async function requestJson(path, errorMessage, { json, method = "GET", timeoutMs = 15000 } = {}) {
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), timeoutMs);
   const options = {
+    method,
     headers: { Accept: "application/json" },
     cache: "no-store",
     signal: controller.signal,
@@ -56,6 +57,18 @@ export async function getDocument(id) {
     throw new Error("The server returned an unexpected document.");
   }
   return document;
+}
+
+export async function generateDocumentSummary(id) {
+  const result = await requestJson(`/documents/${encodeURIComponent(id)}/summary`, status => {
+    if (status === 404) return "Document not found. It may have been deleted.";
+    if (status === 503) return "Summary generation is unavailable. Check that Ollama is running and try again.";
+    return `Could not generate the summary (HTTP ${status}). Try again.`;
+  }, { method: "POST", timeoutMs: 190000 });
+  if (typeof result?.summary !== "string" || !result.summary.trim()) {
+    throw new Error("The model returned an empty summary. Try again.");
+  }
+  return result.summary;
 }
 
 function analyseText(path, text, subject) {

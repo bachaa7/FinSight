@@ -40,33 +40,33 @@
   align-items: baseline;
   flex-wrap: wrap;
   gap: 8px;
-  padding: 16px 23px;
+  padding: 16px 16px;
   border-bottom: 1px solid var(--line);
 }
 .workspace-header h1 { font-size: 19px; letter-spacing: -0.2px; overflow-wrap: anywhere; }
 .workspace-metadata { margin-top: 3px; color: var(--muted); font-size: 12px; }
 .workspace-jump { display: none; color: var(--focus); font-size: 12px; }
-.workspace-state { align-self: start; margin: 20px 23px; }
+.workspace-state { align-self: start; margin: 20px 16px; }
 .workspace-state.state-message { padding: 0; }
 .document-panes {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) clamp(260px, 32vw, 360px);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 45%);
   min-height: 0;
 }
 .document-reader, .document-analysis { min-width: 0; overflow: auto; }
-.document-reader { padding: 18px 22px 24px; background: var(--sidebar); }
+.document-reader { padding: 18px 16px 24px; background: var(--sidebar); }
 .document-reader h2, .analysis-header h2 { font-size: 14px; font-weight: 600; }
 .document-reader h2 { margin-bottom: 13px; color: var(--muted); }
 .document-paper {
   max-width: 78ch;
   min-height: 180px;
   margin-inline: auto;
-  padding: clamp(16px, 3vw, 34px);
+  padding: clamp(16px, 2vw, 26px);
   border: 1px solid var(--line);
   background: var(--page);
 }
-#document-text { line-height: 1.75; white-space: pre-wrap; overflow-wrap: anywhere; }
-.document-analysis { padding: 18px 21px 24px; border-left: 1px solid var(--line); }
+#document-text { line-height: 1.75; text-align: center; white-space: pre-wrap; overflow-wrap: anywhere; }
+.document-analysis { padding: 18px 16px 24px; border-left: 1px solid var(--line); }
 .analysis-header { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
 .analysis-section { padding: 15px 0; border-bottom: 1px solid var(--line); }
 .analysis-section:last-child { border: 0; }
@@ -76,6 +76,7 @@
 .analysis-result span { font-variant-numeric: tabular-nums; }
 .analysis-caption { margin-top: 3px; color: var(--muted); font-size: 12px; }
 .analysis-caption:empty { display: none; }
+#document-summary { margin: 10px 0 0; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; }
 .prediction-list { margin-top: 9px; font-size: 12px; }
 .document-analysis summary { cursor: pointer; color: var(--focus); }
 .analysis-facts { display: grid; gap: 5px; margin: 7px 0 0; font-size: 12px; }

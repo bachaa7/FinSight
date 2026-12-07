@@ -1,4 +1,5 @@
-import { getDocument, getDocuments } from "./api.js?v=3";
+import { getDocument, getDocuments } from "./api.js?v=4";
+import { bindDocumentSummary } from "./document-summary.js";
 import { initializeTheme } from "./theme.js";
 import { documentPageUrl, formatDate, formatNumber } from "./document-format.js";
 import { renderClassification, renderSentiment } from "./analysis-results.js";
@@ -95,6 +96,8 @@ async function loadDocument() {
     byId("document-loading").hidden = true;
   }
 }
+
+bindDocumentSummary(byId("generate-summary"), byId("summary-status"), byId("document-summary"), activeId);
 
 initializeTheme(byId("theme-select"));
 loadSidebar();

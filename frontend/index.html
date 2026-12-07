@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <title>Documents — FinSight</title>
-    <link rel="stylesheet" href="/static/css/styles.css?v=7">
-    <script type="module" src="/static/js/documents.js?v=6"></script>
+    <link rel="stylesheet" href="/static/css/styles.css?v=8">
+    <script type="module" src="/static/js/documents.js?v=7"></script>
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to documents</a>
@@ -127,7 +127,12 @@
           <p class="classification-confidence"></p>
           <span class="open-document">Open document <span aria-hidden="true">→</span></span>
         </a>
-        <button class="button delete-document" type="button">Delete</button>
+        <div class="card-actions">
+          <button class="button card-summary-button" type="button">Generate summary</button>
+          <button class="button delete-document" type="button">Delete</button>
+        </div>
+        <p class="card-summary-status" role="status"></p>
+        <p class="card-summary" hidden></p>
       </article>
     </template>
   </body>
