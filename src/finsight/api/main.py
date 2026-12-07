@@ -1,5 +1,6 @@
 from pathlib import Path
 from typing import Annotated
+from urllib.error import URLError
 from uuid import UUID, uuid4
 
 from fastapi import Depends, FastAPI, HTTPException, Response, UploadFile
@@ -16,6 +17,7 @@ from ..documents.storage import delete_document_file, save_document_file
 from ..ml.classifier import classifier, classify_document
 from ..ml.entities import extract_entities
 from ..ml.sentiment import analyze_sentiment
+from ..ml.summarization import summarize_document
 from ..models import Document
 from .schemas import (
     ClassifyRequest,
@@ -186,3 +188,20 @@ def delete_document(
         ) from error
 
     return Response(status_code=204)
+
+
+@app.post("/documents/{document_id}/summary")
+def generate_document_summary(
+    document_id: UUID,
+    session: Annotated[Session, Depends(get_session)],
+) -> dict[str, str]:
+    document = session.get(Document, document_id)
+    if document is None:
+        raise HTTPException(status_code=404, detail="Документ не найден")
+    try:
+        summary = summarize_document(document.text)
+    except URLError as error:
+        raise HTTPException(
+            status_code=503, detail="Сервис генерации резюме недоступен"
+        ) from error
+    return {"summary": summary}

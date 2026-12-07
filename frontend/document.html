@@ -6,8 +6,8 @@
     <meta name="color-scheme" content="light dark">
     <title>Document — FinSight</title>
     <link rel="stylesheet" href="/static/css/styles.css?v=5">
-    <link rel="stylesheet" href="/static/css/document.css?v=2">
-    <script type="module" src="/static/js/document.js?v=2"></script>
+    <link rel="stylesheet" href="/static/css/document.css?v=6">
+    <script type="module" src="/static/js/document.js?v=4"></script>
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to document</a>
@@ -56,6 +56,12 @@
               <h2 id="analysis-heading">Analysis</h2>
               <a class="workspace-jump" href="#document-reader">Back to text <span aria-hidden="true">↑</span></a>
             </header>
+            <section class="analysis-section">
+              <h3>Summary</h3>
+              <button id="generate-summary" class="button" type="button">Generate summary</button>
+              <p id="summary-status" class="analysis-caption" role="status"></p>
+              <p id="document-summary" hidden></p>
+            </section>
             <section class="analysis-section">
               <h3>Classification</h3>
               <div class="analysis-result">

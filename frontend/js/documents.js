@@ -1,4 +1,5 @@
-import { getDocuments } from "./api.js?v=2";
+import { getDocuments } from "./api.js?v=4";
+import { bindDocumentSummary } from "./document-summary.js";
 import { initializeTheme } from "./theme.js";
 import { initializeUpload } from "./upload.js?v=3";
 import { initializeDeleteDialog } from "./delete-document.js";
@@ -34,6 +35,14 @@ function createDocumentCard(record) {
   const deleteButton = card.querySelector(".delete-document");
   deleteButton.setAttribute("aria-label", `Delete ${record.filename}`);
   deleteButton.addEventListener("click", () => openDeleteDialog(record));
+  const summaryButton = card.querySelector(".card-summary-button");
+  summaryButton.setAttribute("aria-label", `Generate summary for ${record.filename}`);
+  bindDocumentSummary(
+    summaryButton,
+    card.querySelector(".card-summary-status"),
+    card.querySelector(".card-summary"),
+    record.id,
+  );
 
   const uploadedDate = formatDate(record.created_at);
   const dateElement = card.querySelector(".document-date");
