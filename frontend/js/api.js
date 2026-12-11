@@ -71,6 +71,25 @@ export async function generateDocumentSummary(id) {
   return result.summary;
 }
 
+export async function askDocumentQuestion(id, question) {
+  const result = await requestJson(`/documents/${encodeURIComponent(id)}/chat`, status => {
+    if (status === 404) return "Document not found. It may have been deleted.";
+    if (status === 422) return "Enter a valid question and try again.";
+    if (status === 502) return "Could not get an answer from Ollama. Try again.";
+    if (status === 503) return "Chat is unavailable. Check that Ollama is running and try again.";
+    return `Could not answer the question (HTTP ${status}). Try again.`;
+  }, { json: { question }, timeoutMs: 300000 });
+  if (typeof result?.answer !== "string" || !result.answer.trim()
+      || !Array.isArray(result.sources) || !result.sources.every(source => (
+        source && Number.isInteger(source.number) && source.number > 0
+        && typeof source.quote === "string" && Number.isInteger(source.start)
+        && Number.isInteger(source.end) && source.start >= 0 && source.end > source.start
+      ))) {
+    throw new Error("The server returned an unexpected chat answer. Try again.");
+  }
+  return result;
+}
+
 function analyseText(path, text, subject) {
   return requestJson(path, status => {
     if (status === 422) return "This text could not be analysed. Try a shorter excerpt.";

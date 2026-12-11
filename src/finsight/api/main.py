@@ -1,6 +1,7 @@
+from json import JSONDecodeError
 from pathlib import Path
 from typing import Annotated
-from urllib.error import URLError
+from urllib.error import HTTPError, URLError
 from uuid import UUID, uuid4
 
 from fastapi import Depends, FastAPI, HTTPException, Response, UploadFile
@@ -12,6 +13,13 @@ from sqlalchemy.orm import Session
 
 from ..database import get_session
 from ..documents.extraction import extract_docx_text, extract_pdf_text, extract_txt_text
+from ..documents.rag_answer import (
+    format_chat_sources,
+    generate_chat_answer,
+    resolve_chat_evidence,
+    validate_chat_answer,
+)
+from ..documents.rag_index import retrieve_document_chunks
 from ..documents.statistics import get_text_statistics
 from ..documents.storage import delete_document_file, save_document_file
 from ..ml.classifier import classifier, classify_document
@@ -20,6 +28,7 @@ from ..ml.sentiment import analyze_sentiment
 from ..ml.summarization import summarize_document
 from ..models import Document
 from .schemas import (
+    ChatRequest,
     ClassifyRequest,
     ClassifyResponse,
     DocumentDetailResponse,
@@ -205,3 +214,41 @@ def generate_document_summary(
             status_code=503, detail="Сервис генерации резюме недоступен"
         ) from error
     return {"summary": summary}
+
+
+@app.post("/documents/{document_id}/chat")
+def chat_with_document(
+    document_id: UUID,
+    request: ChatRequest,
+    session: Annotated[Session, Depends(get_session)],
+) -> dict:
+    document = session.get(Document, document_id)
+    if document is None:
+        raise HTTPException(status_code=404, detail="Документ не найден")
+
+    try:
+        chunks = retrieve_document_chunks(session, document, request.question)
+        source_text = format_chat_sources(document.text, chunks)
+        result = generate_chat_answer(request.question, source_text)
+    except HTTPError as error:
+        raise HTTPException(
+            status_code=502, detail="Ollama вернула ошибку при обработке вопроса"
+        ) from error
+    except (URLError, TimeoutError) as error:
+        raise HTTPException(status_code=503, detail="Сервис чата недоступен") from error
+    except JSONDecodeError as error:
+        raise HTTPException(
+            status_code=502,
+            detail="Модель вернула некорректный ответ",
+        ) from error
+
+    try:
+        answer, evidence = validate_chat_answer(result)
+        sources = resolve_chat_evidence(document.text, chunks, evidence)
+    except (TypeError, ValueError) as error:
+        raise HTTPException(
+            status_code=502,
+            detail="Модель вернула некорректный ответ",
+        ) from error
+
+    return {"answer": answer, "sources": sources}
