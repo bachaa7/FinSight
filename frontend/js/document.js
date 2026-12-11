@@ -1,5 +1,6 @@
 import { getDocument, getDocuments } from "./api.js?v=4";
 import { bindDocumentSummary } from "./document-summary.js";
+import { initializeDocumentChat } from "./document-chat.js";
 import { initializeTheme } from "./theme.js";
 import { documentPageUrl, formatDate, formatNumber } from "./document-format.js";
 import { renderClassification, renderSentiment } from "./analysis-results.js";
@@ -80,6 +81,7 @@ function renderDocument(record) {
   byId("stat-characters").textContent = formatNumber(record.statistics.char_count);
   byId("stat-sentences").textContent = formatNumber(record.statistics.sentence_count);
   renderEntities(record.entities);
+  initializeDocumentChat(record.id, record.text);
   byId("document-panes").hidden = false;
   document.querySelector(".workspace-header .workspace-jump").hidden = false;
 }

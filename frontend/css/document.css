@@ -68,6 +68,8 @@
 #document-text { line-height: 1.75; text-align: center; white-space: pre-wrap; overflow-wrap: anywhere; }
 .document-analysis { padding: 18px 16px 24px; border-left: 1px solid var(--line); }
 .analysis-header { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.document-tabs { display: flex; gap: 8px; margin: 12px 0 0; }
+.document-tabs [aria-selected="true"] { border-color: var(--focus); background: var(--subtle); font-weight: 600; }
 .analysis-section { padding: 15px 0; border-bottom: 1px solid var(--line); }
 .analysis-section:last-child { border: 0; }
 .analysis-section h3 { margin: 0 0 8px; font-size: 13px; font-weight: 600; }
@@ -85,6 +87,31 @@
 .analysis-facts dd { margin: 0; font-variant-numeric: tabular-nums; }
 #document-entities { display: grid; gap: 7px; font-size: 12px; }
 #document-entities ul { margin: 5px 0 4px; padding-left: 19px; overflow-wrap: anywhere; }
+.document-chat-form { display: grid; gap: 8px; margin-top: 16px; }
+.document-chat-form label, .chat-exchange h3 { font-size: 13px; font-weight: 600; }
+.document-chat-form textarea {
+  width: 100%;
+  min-height: 74px;
+  padding: 8px 10px;
+  resize: vertical;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--page);
+  color: var(--text);
+  font: inherit;
+}
+.document-chat-form button { justify-self: start; }
+.chat-status { margin-top: 10px; color: var(--muted); font-size: 12px; }
+.chat-status:empty { display: none; }
+.document-chat-log { display: grid; gap: 14px; margin-top: 14px; }
+.document-chat-log:empty { display: none; }
+.chat-exchange { padding: 12px; border: 1px solid var(--line); border-radius: 6px; overflow-wrap: anywhere; }
+.chat-exchange h3 { margin: 0 0 6px; }
+.chat-answer, .chat-sources blockquote { white-space: pre-wrap; }
+.chat-sources { display: grid; gap: 8px; margin: 12px 0 0; padding: 0; list-style: none; }
+.chat-sources li { padding: 8px 10px; border-inline-start: 2px solid var(--line); background: var(--sidebar); }
+.chat-sources blockquote { margin: 0 0 6px; font-size: 12px; }
+.document-citation-highlight { background: #ffe599; color: #252525; scroll-margin-block: 24px; }
 
 @media (max-width: 800px) {
   .reader-shell { height: auto; grid-template-columns: 1fr; }

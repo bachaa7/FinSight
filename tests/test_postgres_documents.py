@@ -37,9 +37,22 @@ def postgres_connection(request):
         transaction = connection.begin()
         try:
             connection.execute(CreateSchema(schema_name))
-            # ALTER TABLE из Alembic тоже должен работать только в тестовой
-            # схеме. Имя сгенерировано нами из UUID, не приходит от клиента.
-            connection.execute(text(f'SET LOCAL search_path TO "{schema_name}"'))
+            # Keep the test schema first, with access to any installed vector type.
+            connection.execute(
+                text("""
+                    SELECT set_config(
+                        'search_path',
+                        concat_ws(', ', quote_ident(:schema_name), (
+                            SELECT quote_ident(ns.nspname)
+                            FROM pg_extension ext
+                            JOIN pg_namespace ns ON ns.oid = ext.extnamespace
+                            WHERE ext.extname = 'vector'
+                        )),
+                        true
+                    )
+                """),
+                {"schema_name": schema_name},
+            )
             connection = connection.execution_options(
                 schema_translate_map={None: schema_name}
             )

@@ -1,7 +1,8 @@
 from datetime import datetime
+from typing import Annotated
 from uuid import UUID
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 
 
 class ClassifyRequest(BaseModel):
@@ -60,3 +61,7 @@ class TextStatisticsResponse(BaseModel):
 class DocumentDetailResponse(DocumentResponse):
     text: str
     statistics: TextStatisticsResponse
+
+
+class ChatRequest(BaseModel):
+    question: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)]

@@ -6,8 +6,8 @@
     <meta name="color-scheme" content="light dark">
     <title>Document — FinSight</title>
     <link rel="stylesheet" href="/static/css/styles.css?v=5">
-    <link rel="stylesheet" href="/static/css/document.css?v=6">
-    <script type="module" src="/static/js/document.js?v=4"></script>
+    <link rel="stylesheet" href="/static/css/document.css?v=7">
+    <script type="module" src="/static/js/document.js?v=5"></script>
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to document</a>
@@ -40,7 +40,7 @@
             <h1 id="document-name">Document</h1>
             <p id="document-metadata" class="workspace-metadata" hidden></p>
           </div>
-          <a class="workspace-jump" href="#document-analysis" hidden>Go to analysis <span aria-hidden="true">↓</span></a>
+          <a class="workspace-jump" href="#document-analysis" hidden>Go to analysis and chat <span aria-hidden="true">↓</span></a>
         </header>
         <p id="document-loading" class="state-message workspace-state" role="status">Loading document…</p>
         <p id="document-error" class="error-message workspace-state" role="alert" hidden></p>
@@ -53,48 +53,63 @@
           </section>
           <aside id="document-analysis" class="document-analysis" aria-labelledby="analysis-heading">
             <header class="analysis-header">
-              <h2 id="analysis-heading">Analysis</h2>
+              <h2 id="analysis-heading">Analysis and chat</h2>
               <a class="workspace-jump" href="#document-reader">Back to text <span aria-hidden="true">↑</span></a>
             </header>
-            <section class="analysis-section">
-              <h3>Summary</h3>
-              <button id="generate-summary" class="button" type="button">Generate summary</button>
-              <p id="summary-status" class="analysis-caption" role="status"></p>
-              <p id="document-summary" hidden></p>
-            </section>
-            <section class="analysis-section">
-              <h3>Classification</h3>
-              <div class="analysis-result">
-                <strong id="document-category"></strong>
-                <span id="document-confidence"></span>
-              </div>
-              <p class="analysis-caption">Model probability</p>
-              <details class="prediction-list">
-                <summary>Top predictions</summary>
-                <dl id="top-predictions" class="analysis-facts"></dl>
-              </details>
-            </section>
-            <section class="analysis-section">
-              <h3>Financial sentiment</h3>
-              <div class="analysis-result">
-                <strong id="document-sentiment"></strong>
-                <span id="sentiment-confidence"></span>
-              </div>
-              <p id="sentiment-score" class="analysis-caption"></p>
-            </section>
-            <section class="analysis-section">
-              <h3>Text statistics</h3>
-              <dl class="analysis-facts">
-                <div><dt>Words</dt><dd id="stat-words"></dd></div>
-                <div><dt>Characters</dt><dd id="stat-characters"></dd></div>
-                <div><dt>Sentences</dt><dd id="stat-sentences"></dd></div>
-              </dl>
-            </section>
-            <section class="analysis-section">
-              <h3>Entities</h3>
-              <p id="entities-status" class="analysis-caption" hidden></p>
-              <div id="document-entities"></div>
-            </section>
+            <div class="document-tabs" role="tablist" aria-label="Document tools">
+              <button id="analysis-tab" class="button" type="button" role="tab" aria-selected="true" aria-controls="analysis-panel">Analysis</button>
+              <button id="chat-tab" class="button" type="button" role="tab" aria-selected="false" aria-controls="chat-panel" tabindex="-1">Chat</button>
+            </div>
+            <div id="analysis-panel" role="tabpanel" aria-labelledby="analysis-tab">
+              <section class="analysis-section">
+                <h3>Summary</h3>
+                <button id="generate-summary" class="button" type="button">Generate summary</button>
+                <p id="summary-status" class="analysis-caption" role="status"></p>
+                <p id="document-summary" hidden></p>
+              </section>
+              <section class="analysis-section">
+                <h3>Classification</h3>
+                <div class="analysis-result">
+                  <strong id="document-category"></strong>
+                  <span id="document-confidence"></span>
+                </div>
+                <p class="analysis-caption">Model probability</p>
+                <details class="prediction-list">
+                  <summary>Top predictions</summary>
+                  <dl id="top-predictions" class="analysis-facts"></dl>
+                </details>
+              </section>
+              <section class="analysis-section">
+                <h3>Financial sentiment</h3>
+                <div class="analysis-result">
+                  <strong id="document-sentiment"></strong>
+                  <span id="sentiment-confidence"></span>
+                </div>
+                <p id="sentiment-score" class="analysis-caption"></p>
+              </section>
+              <section class="analysis-section">
+                <h3>Text statistics</h3>
+                <dl class="analysis-facts">
+                  <div><dt>Words</dt><dd id="stat-words"></dd></div>
+                  <div><dt>Characters</dt><dd id="stat-characters"></dd></div>
+                  <div><dt>Sentences</dt><dd id="stat-sentences"></dd></div>
+                </dl>
+              </section>
+              <section class="analysis-section">
+                <h3>Entities</h3>
+                <p id="entities-status" class="analysis-caption" hidden></p>
+                <div id="document-entities"></div>
+              </section>
+            </div>
+            <div id="chat-panel" role="tabpanel" aria-labelledby="chat-tab" hidden>
+              <form id="document-chat-form" class="document-chat-form">
+                <label for="document-chat-question">Ask about this document</label>
+                <textarea id="document-chat-question" name="question" rows="3" required></textarea>
+                <button id="document-chat-submit" class="button button-primary" type="submit">Ask</button>
+              </form>
+              <p id="document-chat-status" class="chat-status" role="status"></p>
+              <div id="document-chat-log" class="document-chat-log" role="log" aria-label="Questions and answers"></div>
+            </div>
           </aside>
         </div>
       </main>
