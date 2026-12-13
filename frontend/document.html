@@ -6,8 +6,8 @@
     <meta name="color-scheme" content="light dark">
     <title>Document — FinSight</title>
     <link rel="stylesheet" href="/static/css/styles.css?v=5">
-    <link rel="stylesheet" href="/static/css/document.css?v=7">
-    <script type="module" src="/static/js/document.js?v=5"></script>
+    <link rel="stylesheet" href="/static/css/document.css?v=8">
+    <script type="module" src="/static/js/document.js?v=6"></script>
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to document</a>
@@ -102,13 +102,15 @@
               </section>
             </div>
             <div id="chat-panel" role="tabpanel" aria-labelledby="chat-tab" hidden>
+              <div id="document-chat-log" class="document-chat-log" role="log" aria-label="Questions and answers" aria-relevant="additions text" tabindex="0"></div>
               <form id="document-chat-form" class="document-chat-form">
                 <label for="document-chat-question">Ask about this document</label>
-                <textarea id="document-chat-question" name="question" rows="3" required></textarea>
-                <button id="document-chat-submit" class="button button-primary" type="submit">Ask</button>
+                <div class="chat-composer">
+                  <textarea id="document-chat-question" name="question" rows="2" required></textarea>
+                  <button id="document-chat-submit" class="button button-primary" type="submit">Ask</button>
+                </div>
+                <p id="document-chat-status" class="chat-status" role="status"></p>
               </form>
-              <p id="document-chat-status" class="chat-status" role="status"></p>
-              <div id="document-chat-log" class="document-chat-log" role="log" aria-label="Questions and answers"></div>
             </div>
           </aside>
         </div>
