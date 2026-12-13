@@ -12,6 +12,7 @@ const source = { number: 1, quote, start, end: start + Array.from(quote).length 
 function control() {
   return {
     events: {}, attributes: {}, children: [], value: "", textContent: "", hidden: false, disabled: false,
+    scrollTop: 0, scrollHeight: 300,
     addEventListener(name, callback) { this.events[name] = callback; },
     setAttribute(name, value) { this.attributes[name] = value; },
     append(...children) { this.children.push(...children); },
@@ -67,7 +68,14 @@ test("chat sends one question at a time and jumps to an exact Unicode citation",
   const fetch = t.mock.method(globalThis, "fetch", () => new Promise(resolve => { respond = resolve; }));
   const pending = submit(elements);
   assert.equal(elements["document-chat-submit"].disabled, true);
-  assert.match(elements["document-chat-status"].textContent, /Looking for an answer/);
+  assert.equal(field.value, "");
+  const log = elements["document-chat-log"];
+  const [prompt, reply] = log.children;
+  assert.match(prompt.className, /chat-bubble-question/);
+  assert.equal(prompt.textContent, "Что с прибылью?");
+  assert.match(reply.className, /chat-bubble-answer/);
+  assert.match(reply.children[0].textContent, /Looking for an answer/);
+  assert.equal(log.scrollTop, log.scrollHeight);
   await submit(elements);
   assert.equal(fetch.mock.callCount(), 1);
   const [url, options] = fetch.mock.calls[0].arguments;
@@ -80,9 +88,9 @@ test("chat sends one question at a time and jumps to an exact Unicode citation",
   await pending;
   assert.equal(field.value, "");
   assert.equal(elements["document-chat-submit"].disabled, false);
-  const [exchange] = elements["document-chat-log"].children;
-  assert.equal(exchange.children[1].textContent, answer);
-  exchange.children[2].children[0].children[1].events.click();
+  assert.deepEqual(log.children, [prompt, reply]);
+  assert.equal(reply.children[0].textContent, answer);
+  reply.children[1].children[0].children[1].events.click();
   const [before, mark, after] = elements["document-text"].children;
   assert.equal(mark.tag, "mark");
   assert.equal(mark.textContent, quote);
@@ -96,11 +104,12 @@ test("a failed request keeps the question and lets the user retry", async t => {
   field.value = "Why?";
   t.mock.method(globalThis, "fetch", async () => Response.json({}, { status: 503 }));
   await submit(elements);
-  assert.match(elements["document-chat-status"].textContent, /Check that Ollama is running/);
+  const [prompt, reply] = elements["document-chat-log"].children;
+  assert.equal(prompt.textContent, "Why?");
+  assert.match(reply.children[0].textContent, /Check that Ollama is running/);
   assert.equal(field.value, "Why?");
   assert.equal(field.disabled, false);
   assert.equal(elements["document-chat-submit"].disabled, false);
-  assert.equal(elements["document-chat-log"].children.length, 0);
 });
 
 test("the API accepts an answer without sources and rejects malformed citations", async t => {

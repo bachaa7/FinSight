@@ -1,6 +1,6 @@
 import { getDocument, getDocuments } from "./api.js?v=4";
 import { bindDocumentSummary } from "./document-summary.js";
-import { initializeDocumentChat } from "./document-chat.js";
+import { initializeDocumentChat } from "./document-chat.js?v=2";
 import { initializeTheme } from "./theme.js";
 import { documentPageUrl, formatDate, formatNumber } from "./document-format.js";
 import { renderClassification, renderSentiment } from "./analysis-results.js";

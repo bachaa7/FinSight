@@ -25,15 +25,25 @@ function showCitation(textElement, text, source) {
   return true;
 }
 
-function renderExchange(question, result, onCitation) {
-  const exchange = document.createElement("article");
-  exchange.className = "chat-exchange";
-  const prompt = document.createElement("h3");
-  prompt.textContent = question;
+function showPending(bubble) {
+  const pending = document.createElement("p");
+  pending.className = "chat-pending";
+  pending.textContent = "Looking for an answer in the document…";
+  const dots = document.createElement("span");
+  dots.className = "chat-pending-dots";
+  dots.setAttribute("aria-hidden", "true");
+  for (let index = 0; index < 3; index += 1) {
+    dots.append(document.createElement("span"));
+  }
+  pending.append(dots);
+  bubble.replaceChildren(pending);
+}
+
+function renderAnswer(bubble, result, onCitation) {
   const answer = document.createElement("p");
   answer.className = "chat-answer";
   answer.textContent = result.answer;
-  exchange.append(prompt, answer);
+  bubble.replaceChildren(answer);
 
   if (result.sources.length) {
     const sources = document.createElement("ul");
@@ -51,9 +61,8 @@ function renderExchange(question, result, onCitation) {
       item.append(quote, button);
       sources.append(item);
     }
-    exchange.append(sources);
+    bubble.append(sources);
   }
-  return exchange;
 }
 
 export function initializeDocumentChat(documentId, text) {
@@ -67,6 +76,10 @@ export function initializeDocumentChat(documentId, text) {
   const log = byId("document-chat-log");
   const textElement = byId("document-text");
 
+  function scrollToLatest() {
+    if (!panels[1].hidden) log.scrollTop = log.scrollHeight;
+  }
+
   function selectTab(selected) {
     tabs.forEach((tab, index) => {
       const active = selected === index;
@@ -74,6 +87,7 @@ export function initializeDocumentChat(documentId, text) {
       tab.tabIndex = active ? 0 : -1;
       panels[index].hidden = !active;
     });
+    scrollToLatest();
   }
 
   tabs.forEach((tab, index) => {
@@ -101,22 +115,34 @@ export function initializeDocumentChat(documentId, text) {
     }
 
     input.disabled = submit.disabled = true;
-    status.textContent = "Looking for an answer… The first question may take longer.";
+    input.value = "";
+    status.textContent = "";
+    const prompt = document.createElement("p");
+    prompt.className = "chat-bubble chat-bubble-question";
+    prompt.textContent = question;
+    const reply = document.createElement("article");
+    reply.className = "chat-bubble chat-bubble-answer";
+    reply.setAttribute("aria-label", "FinSight answer");
+    showPending(reply);
+    log.append(prompt, reply);
+    scrollToLatest();
+
     try {
       const result = await askDocumentQuestion(documentId, question);
-      const exchange = renderExchange(question, result, source => {
+      renderAnswer(reply, result, source => {
         status.textContent = showCitation(textElement, text, source)
           ? ""
           : "Could not locate this source in the document text.";
       });
-      log.append(exchange);
-      input.value = "";
-      status.textContent = "";
-      if (!panels[1].hidden) exchange.scrollIntoView({ block: "nearest" });
     } catch (error) {
-      status.textContent = error.message;
+      const notice = document.createElement("p");
+      notice.className = "chat-error";
+      notice.textContent = error.message;
+      reply.replaceChildren(notice);
+      input.value = question;
     } finally {
       input.disabled = submit.disabled = false;
+      scrollToLatest();
     }
   });
 }
